@@ -1,63 +1,141 @@
-/* Scrollbar width */
+#scroll {
+box-sizing: border-box;
+white-space: nowrap;
+font: 12px system-ui; 
+padding: 7px;
+border-radius: 4px;
+border: 1px solid #888; 
+overflow: auto;
+height: 15em;
+width: 15em;
+}
+  
+.con {
+height: 95%;
+width: 95%; 
+white-space: normal;
+display: inline-block;
+padding: .2em;
+vertical-align: middle;
+overflow: auto; 
+border-radius: 4px;
+border: 1px solid #888; 
+}
+.con:nth-child(2) {
+margin: 0 5px 0 5px ;
+}
+	
+/** START OF THE SCROLLBAR CODE **/
 ::-webkit-scrollbar {
-  width: 17px;
-  height: 17px;
+width: 16px
+}
+::-webkit-scrollbar:horizontal {
+height: 16px
+}
+::-webkit-scrollbar-corner {
+background: #eee
+}
+  
+::-webkit-scrollbar-track:vertical {
+background: linear-gradient(90deg, #e5e5e5, #f0f0f0 20%);
+}
+::-webkit-scrollbar-track:horizontal {
+background: linear-gradient(180deg, #e5e5e5, #f0f0f0 20%);
 }
 
-/* Soft sky-blue glass track */
-::-webkit-scrollbar-track {
-  background: linear-gradient(90deg, #d8effc 0%, #eef8ff 50%, #cde7f8 100%);
-  border-left: 1px solid #96c4e2;
-  box-shadow: inset 2px 0 4px rgba(0, 85, 145, 0.15);
-}
-
-/* Glossy aqua gel thumb */
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(
-    90deg,
-    #8be4ff 0%,
-    #36b9f5 48%,
-    #0a8cd6 52%,
-    #38c6ff 100%
-  );
-  border-radius: 9px;
-  border: 1px solid #1673ad;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.9),
-    inset 0 -2px 3px rgba(0, 60, 110, 0.35),
-    0 1px 3px rgba(0, 110, 180, 0.3);
+border: 1.5px solid #888;
+border-radius: 3px;
+box-shadow: inset 0 -1px 1px #fff, inset 0 1px 1px #fff;
+background-color: #eee;
+}
+::-webkit-scrollbar-thumb:vertical {
+background: url("https://dl.dropbox.com/s/9a29qbkza3gmgl7/scroll1.png"), linear-gradient(90deg, #eee 45%, #ddd 0, #bbb);
+background-repeat: no-repeat;
+background-size: 65% auto, cover;
+background-position: center;
+}
+::-webkit-scrollbar-thumb:horizontal {
+background: url("https://dl.dropbox.com/s/tykz2yw9tctbe4c/scroll2.png"), linear-gradient(180deg, #eee 45%, #ddd 0, #bbb);
+background-repeat: no-repeat;
+background-size: 20% auto, cover;
+background-position: center;
 }
 
-/* Brighter glow on hover */
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(
-    90deg,
-    #b3f0ff 0%,
-    #57cbff 48%,
-    #189ce8 52%,
-    #63d6ff 100%
-  );
-  border-color: #0e5a8a;
+::-webkit-scrollbar-button:horizontal:end:increment,
+::-webkit-scrollbar-button:horizontal:start:decrement,
+::-webkit-scrollbar-button:vertical:end:increment,
+::-webkit-scrollbar-button:vertical:start:decrement {
+display: block
 }
 
-/* Top and bottom glossy buttons */
-::-webkit-scrollbar-button:single-button {
-  height: 17px;
-  width: 17px;
-  background: linear-gradient(180deg, #ffffff 0%, #cbe9fc 50%, #98d3f7 52%, #bfe5fc 100%);
-  border: 1px solid #7eb5d8;
-  background-repeat: no-repeat;
-  background-position: center;
+::-webkit-scrollbar-button:vertical {
+height: 15px
+}
+::-webkit-scrollbar-button:vertical:start:decrement {
+background: white;
+background: url("https://dl.dropbox.com/s/n9ji42h9hdgdtpc/scroll3.png"), linear-gradient(90deg, #e5e5e5, #f0f0f0 20%);
+background-repeat: no-repeat;
+background-position: center;
+-moz-background-size: 100% auto, cover;
+-webkit-background-size: 100% auto, cover;
+-o-background-size: 100% auto, cover;
+background-size: 100% auto, cover;
+background-position: center;
+border-radius: 0 3px 0 0;
 }
 
-/* Up arrow icon */
-::-webkit-scrollbar-button:single-button:vertical:decrement {
-  border-radius: 4px 4px 0 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='9' height='9' viewBox='0 0 9 9'%3E%3Cpath fill='%23115c8c' d='M4.5 2L1 6.5h7z'/%3E%3C/svg%3E");
+::-webkit-scrollbar-button:vertical:start:increment {
+display: none;
+}
+::-webkit-scrollbar-button:vertical:end:decrement {
+display: none;
 }
 
-/* Down arrow icon */
-::-webkit-scrollbar-button:single-button:vertical:increment {
-  border-radius: 0 0 4px 4px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='9' height='9' viewBox='0 0 9 9'%3E%3Cpath fill='%23115c8c' d='M4.5 7L1 2.5h7z'/%3E%3C/svg%3E");
+::-webkit-scrollbar-button:vertical:end:increment {
+background: white;
+background: url("https://dl.dropbox.com/s/cdcco6pih7n1lae/scroll4.png"), linear-gradient(90deg, #e5e5e5, #f0f0f0 20%);
+background-repeat: no-repeat;
+background-position: center;
+-moz-background-size: 100% auto, cover;
+-webkit-background-size: 100% auto, cover;
+-o-background-size: 100% auto, cover;
+background-size: 100% auto, cover;
+background-position: center;
+border-radius: 0 0 3px 0;
+}
+  
+::-webkit-scrollbar-button:horizontal {
+width: 15px
+}
+::-webkit-scrollbar-button:horizontal:start:increment {
+display: none;
+}
+::-webkit-scrollbar-button:horizontal:end:decrement {
+display: none;
+}
+  
+::-webkit-scrollbar-button:horizontal:start:decrement {
+background: white;
+background: url("https://dl.dropbox.com/s/xcm618ghd823271/scroll5.png"), linear-gradient(180deg, #e5e5e5, #f0f0f0 20%);
+background-repeat: no-repeat;
+background-position: center;
+-moz-background-size: 100% auto, cover;
+-webkit-background-size: 100% auto, cover;
+-o-background-size: 100% auto, cover;
+background-size: 100% auto, cover;
+background-position: center;
+border-radius: 0 0 0 3px;
+}
+::-webkit-scrollbar-button:horizontal:end:increment {
+background: white;
+background: url("https://dl.dropbox.com/s/byeyi7am889ii9m/scroll6.png"), linear-gradient(180deg, #e5e5e5, #f0f0f0 20%);
+background-repeat: no-repeat;
+background-position: center;
+-moz-background-size: 100% auto, cover;
+-webkit-background-size: 100% auto, cover;
+-o-background-size: 100% auto, cover;
+background-size: 100% auto, cover;
+background-position: center;
+border-radius: 0 0 3px 0;
 }
